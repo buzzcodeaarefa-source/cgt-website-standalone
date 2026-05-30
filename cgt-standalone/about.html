@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>About Us | Criterion General Trading Company</title>
+  <meta name="description" content="Learn about Criterion General Trading Company — our mission, values, and commitment to global industrial supply."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/shared.css">
+  <style>
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 72px; }
+    .about-img-wrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .about-img-wrap img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .about-img-badge { position: absolute; bottom: 24px; left: 24px; background: var(--yellow); color: var(--black); padding: 12px 20px; border-radius: var(--radius); font-weight: 700; font-size: 0.85rem; box-shadow: var(--shadow); }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .about-feat { display: flex; align-items: center; gap: 10px; background: var(--white); border-radius: 10px; padding: 14px 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: transform 0.2s, box-shadow 0.2s; }
+    .about-feat:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .about-feat i { color: var(--blue); font-size: 1.1rem; }
+    .about-feat span { font-size: 0.82rem; font-weight: 600; }
+
+    .values-section { background: var(--blue); padding: 72px 5%; }
+    .values-section .section-tag { color: var(--yellow); }
+    .values-section .section-title { color: var(--white); }
+    .values-section .divider { background: linear-gradient(90deg, var(--yellow), rgba(255,255,255,0.3)); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: background 0.2s; }
+    .value-card:hover { background: rgba(255,255,255,0.15); }
+    .value-card i { font-size: 2rem; color: var(--yellow); margin-bottom: 14px; }
+    .value-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .value-card p { font-size: 0.8rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+    .team-section { background: var(--gray-light); padding: 72px 5%; }
+    .presence-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .presence-card { background: var(--white); border-radius: var(--radius); padding: 32px 28px; border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; gap: 20px; align-items: flex-start; }
+    .presence-flag { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; background: var(--gray-light); }
+    .presence-card h3 { font-size: 1rem; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+    .presence-card p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-img-wrap img { height: 260px; }
+      .about-features { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .presence-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">CRITERION<span>GENERAL TRADING</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<nav id="navbar" class="solid">
+  <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING CO.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="spare-parts.html">Spare Parts</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="trading.html">Trading</a></li>
+    <li><a href="why-us.html">Why Us</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" class="active" onclick="closeMenu()">About Us</a>
+  <a href="spare-parts.html" onclick="closeMenu()">Spare Parts</a>
+  <a href="energy.html" onclick="closeMenu()">Energy Solutions</a>
+  <a href="trading.html" onclick="closeMenu()">General Trading</a>
+  <a href="why-us.html" onclick="closeMenu()">Why Choose Us</a>
+  <a href="contact.html" onclick="closeMenu()">Get a Quote</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>About Us</span></div>
+    <div class="page-hero-tag">Who We Are</div>
+    <h1 class="page-hero-title">About <span class="accent">Criterion</span> General Trading</h1>
+    <p class="page-hero-sub">A trusted international partner in heavy equipment spare parts, energy solutions, and industrial supply — built on quality, reliability, and expertise.</p>
+  </div>
+</div>
+
+<!-- ABOUT CONTENT -->
+<div class="section-inner" style="background:var(--white);">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-left">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Industrial site">
+      <div class="about-img-badge"><i class="fas fa-shield-alt"></i>&nbsp; Trusted Since 2015</div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">A Trusted Partner in <span class="accent">Global Industrial Supply</span></h2>
+      <div class="divider"></div>
+      <p style="font-size:0.93rem;color:var(--text-light);line-height:1.85;margin-bottom:18px;">
+        Criterion General Trading Company is an internationally recognized trading firm specializing in heavy equipment spare parts, energy solutions, and industrial products. We serve clients across the Middle East, Asia, Africa, and beyond — bridging the gap between premium manufacturers and demanding industrial operations.
+      </p>
+      <p style="font-size:0.93rem;color:var(--text-light);line-height:1.85;margin-bottom:18px;">
+        With operational bases in Pakistan and the UAE, we leverage our strategic positioning to provide fast, reliable sourcing and delivery to customers worldwide. Our team of experienced industry professionals ensures that every order meets the highest standards of quality and authenticity.
+      </p>
+      <p style="font-size:0.93rem;color:var(--text-light);line-height:1.85;margin-bottom:28px;">
+        Our deep industry expertise, verified global sourcing network, and commitment to genuine quality make us the first call for equipment operators, contractors, and procurement teams worldwide.
+      </p>
+      <div class="about-features">
+        <div class="about-feat"><i class="fas fa-check-circle"></i><span>Genuine OEM &amp; OES Parts</span></div>
+        <div class="about-feat"><i class="fas fa-globe-asia"></i><span>Global Sourcing Network</span></div>
+        <div class="about-feat"><i class="fas fa-truck-fast"></i><span>Fast International Delivery</span></div>
+        <div class="about-feat"><i class="fas fa-headset"></i><span>Expert Technical Support</span></div>
+        <div class="about-feat"><i class="fas fa-tags"></i><span>Competitive Pricing</span></div>
+        <div class="about-feat"><i class="fas fa-star"></i><span>High Customer Satisfaction</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="values-section">
+  <div class="section-tag reveal">Our Core Values</div>
+  <h2 class="section-title reveal">What Drives <span style="color:var(--yellow)">Everything We Do</span></h2>
+  <div class="divider reveal"></div>
+  <div class="values-grid">
+    <div class="value-card reveal delay-1"><i class="fas fa-medal"></i><h3>Quality First</h3><p>We never compromise on product quality. Every part is sourced through verified, trusted suppliers with full traceability.</p></div>
+    <div class="value-card reveal delay-2"><i class="fas fa-handshake"></i><h3>Integrity</h3><p>Transparent pricing, honest communication, and long-term relationships built on trust and mutual respect.</p></div>
+    <div class="value-card reveal delay-3"><i class="fas fa-bolt"></i><h3>Speed &amp; Efficiency</h3><p>Fast response times, efficient logistics, and proactive communication to meet your deadlines every time.</p></div>
+    <div class="value-card reveal delay-1"><i class="fas fa-globe"></i><h3>Global Reach</h3><p>A worldwide network of partners enables us to source rare parts and serve customers in over 50 countries.</p></div>
+    <div class="value-card reveal delay-2"><i class="fas fa-leaf"></i><h3>Sustainability</h3><p>We champion green energy through our Criterion Energy Solutions division, driving responsible industrial practices.</p></div>
+    <div class="value-card reveal delay-3"><i class="fas fa-users"></i><h3>Customer-Centric</h3><p>Every decision starts with what is best for the customer — their success is our success.</p></div>
+  </div>
+</div>
+
+<!-- GLOBAL PRESENCE -->
+<div class="team-section">
+  <div class="section-tag reveal">Global Presence</div>
+  <h2 class="section-title reveal">Our <span class="accent">Operational Hubs</span></h2>
+  <div class="divider reveal"></div>
+  <p class="section-desc reveal">Strategically located in two key trading hubs to serve clients across Asia, the Middle East, and Africa with speed and efficiency.</p>
+  <div class="presence-grid">
+    <div class="presence-card reveal delay-1">
+      <div class="presence-flag">🇵🇰</div>
+      <div>
+        <h3>Pakistan Operations</h3>
+        <p>Our headquarters in Pakistan serves as the primary sourcing and procurement hub, with deep access to Asian manufacturers and a strong local industrial network.</p>
+        <p style="margin-top:10px;"><a href="https://wa.me/923341331972" target="_blank" style="color:var(--blue);font-size:0.82rem;font-weight:600;text-decoration:none;"><i class="fab fa-whatsapp"></i> +92 334 1331972</a></p>
+      </div>
+    </div>
+    <div class="presence-card reveal delay-2">
+      <div class="presence-flag">🇦🇪</div>
+      <div>
+        <h3>UAE Operations</h3>
+        <p>Our UAE office connects us directly to the Middle Eastern market, enabling fast supply to GCC countries, Iraq, and the wider MENA region.</p>
+        <p style="margin-top:10px;"><a href="https://wa.me/971545271033" target="_blank" style="color:var(--blue);font-size:0.82rem;font-weight:600;text-decoration:none;"><i class="fab fa-whatsapp"></i> +971 54 5271033</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING COMPANY</span></a>
+      <p>Your trusted international partner for heavy equipment spare parts, energy solutions, and industrial supplies. Serving clients across 50+ countries.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:criterionnsonS@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="spare-parts.html">Spare Parts</a></li><li><a href="energy.html">Energy Solutions</a></li><li><a href="trading.html">General Trading</a></li><li><a href="why-us.html">Why Choose Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Products</h4><ul><li><a href="spare-parts.html">Engine Parts</a></li><li><a href="spare-parts.html">Hydraulic Parts</a></li><li><a href="spare-parts.html">Undercarriage</a></li><li><a href="spare-parts.html">Filters &amp; Bearings</a></li><li><a href="energy.html">Lithium Batteries</a></li><li><a href="energy.html">Solar Solutions</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:criterionnsonS@gmail.com">criterionnsonS@gmail.com</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/923341331972" target="_blank">PK: +92 334 1331972</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/971545271033" target="_blank">UAE: +971 54 5271033</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Criterion General Trading Company. All rights reserved.</span><span>Designed for global industry.</span></div>
+</footer>
+
+<div class="float-btns">
+  <button class="back-to-top" id="backTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+  <a href="https://wa.me/971545271033" target="_blank" rel="noopener" class="float-wa uae"><span class="float-wa-label">UAE: +971 54 5271033</span><i class="fab fa-whatsapp"></i></a>
+  <a href="https://wa.me/923341331972" target="_blank" rel="noopener" class="float-wa pk"><span class="float-wa-label">PK: +92 334 1331972</span><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<script src="/shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Energy Solutions | Criterion General Trading</title>
+  <meta name="description" content="Criterion Energy Solutions — lithium-ion batteries, solar energy, industrial batteries and smart energy storage systems."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/shared.css">
+  <style>
+    .energy-hero-section {
+      background: linear-gradient(135deg, var(--dark) 0%, #0a1628 50%, #001a0a 100%);
+      padding: 72px 5%;
+    }
+    .energy-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 64px; }
+    .energy-intro-img { border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+    .energy-intro-img img { width: 100%; height: 380px; object-fit: cover; display: block; }
+    .energy-intro-content .section-tag { color: var(--yellow); }
+    .energy-intro-content .section-title { color: var(--white); }
+    .energy-intro-content .section-title .accent { color: var(--yellow); }
+    .energy-intro-content .section-desc { color: rgba(255,255,255,0.65); margin-bottom: 28px; }
+    .energy-intro-content .divider { background: linear-gradient(90deg, var(--yellow), rgba(255,255,255,0.2)); }
+
+    .energy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .energy-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px); border-radius: var(--radius-lg); padding: 32px 28px;
+      transition: transform 0.3s, border-color 0.3s, background 0.3s; position: relative; overflow: hidden;
+    }
+    .energy-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--yellow)); opacity: 0; transition: opacity 0.3s; }
+    .energy-card:hover { transform: translateY(-6px); border-color: rgba(245,197,24,0.3); background: rgba(255,255,255,0.08); }
+    .energy-card:hover::before { opacity: 1; }
+    .energy-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, rgba(0,87,168,0.4), rgba(245,197,24,0.2)); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 1.4rem; color: var(--yellow); }
+    .energy-card h3 { font-family: 'Orbitron', monospace; font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.3; }
+    .energy-card p { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+    .specs-section { background: var(--gray-light); padding: 72px 5%; }
+    .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .spec-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); }
+    .spec-card h3 { font-size: 1rem; font-weight: 700; color: var(--black); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .spec-card h3 i { color: var(--blue); }
+    .spec-list { list-style: none; }
+    .spec-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; color: var(--text-light); }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-list li i { color: var(--blue); font-size: 0.75rem; }
+
+    .cta-banner { background: linear-gradient(135deg, #001a0a, var(--dark2)); padding: 56px 5%; text-align: center; }
+    .cta-banner h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--white); margin-bottom: 12px; }
+    .cta-banner p { color: rgba(255,255,255,0.6); font-size: 0.92rem; margin-bottom: 28px; }
+    .cta-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+
+    @media (max-width: 768px) {
+      .energy-intro { grid-template-columns: 1fr; gap: 32px; }
+      .energy-intro-img img { height: 240px; }
+      .energy-grid { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) { .energy-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">CRITERION<span>ENERGY SOLUTIONS</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<nav id="navbar" class="solid">
+  <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING CO.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="spare-parts.html">Spare Parts</a></li>
+    <li><a href="energy.html" class="active">Energy</a></li>
+    <li><a href="trading.html">Trading</a></li>
+    <li><a href="why-us.html">Why Us</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About Us</a>
+  <a href="spare-parts.html" onclick="closeMenu()">Spare Parts</a>
+  <a href="energy.html" class="active" onclick="closeMenu()">Energy Solutions</a>
+  <a href="trading.html" onclick="closeMenu()">General Trading</a>
+  <a href="why-us.html" onclick="closeMenu()">Why Choose Us</a>
+  <a href="contact.html" onclick="closeMenu()">Get a Quote</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Energy Solutions</span></div>
+    <div class="page-hero-tag">Criterion Energy</div>
+    <h1 class="page-hero-title">Next-Generation <span class="accent">Energy Solutions</span></h1>
+    <p class="page-hero-sub">Powering the future of industry with cutting-edge lithium-ion battery systems, solar energy, and smart industrial energy storage.</p>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="energy-hero-section">
+  <div class="energy-intro">
+    <div class="energy-intro-img reveal-left">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Energy Solutions">
+    </div>
+    <div class="energy-intro-content reveal-right">
+      <div class="section-tag">About Criterion Energy</div>
+      <h2 class="section-title">Sustainable Power for <span class="accent">Industry &amp; Beyond</span></h2>
+      <div class="divider"></div>
+      <p class="section-desc">Criterion Energy Solutions is the dedicated energy division of Criterion General Trading Company. We deliver future-ready power solutions that reduce operational costs, minimize environmental impact, and ensure reliable energy supply for demanding industrial applications.</p>
+      <a href="contact.html" class="btn btn-yellow"><i class="fas fa-bolt"></i> Request Energy Quote</a>
+    </div>
+  </div>
+
+  <!-- ENERGY CARDS -->
+  <div class="energy-grid">
+    <div class="energy-card reveal delay-1"><div class="energy-icon"><i class="fas fa-battery-full"></i></div><h3>Lithium-Ion Battery Systems</h3><p>High-performance LiFePO4 and NMC battery packs for industrial equipment, vehicles, and stationary energy storage applications.</p></div>
+    <div class="energy-card reveal delay-2"><div class="energy-icon"><i class="fas fa-solar-panel"></i></div><h3>Solar Energy Solutions</h3><p>Complete solar power systems including panels, inverters, MPPT controllers, and off-grid hybrid solutions for industrial and commercial sites.</p></div>
+    <div class="energy-card reveal delay-3"><div class="energy-icon"><i class="fas fa-industry"></i></div><h3>Industrial Batteries</h3><p>Forklift batteries, deep-cycle batteries, standby UPS batteries, and telecom energy systems for demanding industrial environments.</p></div>
+    <div class="energy-card reveal delay-1"><div class="energy-icon"><i class="fas fa-bolt"></i></div><h3>Energy Storage Systems</h3><p>Grid-scale and behind-the-meter ESS solutions with BMS technology for peak shaving, load balancing, and backup power.</p></div>
+    <div class="energy-card reveal delay-2"><div class="energy-icon"><i class="fas fa-microchip"></i></div><h3>Smart BMS Technology</h3><p>Advanced Battery Management Systems with real-time monitoring, cell balancing, thermal management, and remote diagnostics.</p></div>
+    <div class="energy-card reveal delay-3"><div class="energy-icon"><i class="fas fa-leaf"></i></div><h3>Sustainable Power</h3><p>Future-ready green energy solutions designed to reduce carbon footprint and comply with international environmental standards.</p></div>
+  </div>
+</div>
+
+<!-- SPECS -->
+<div class="specs-section">
+  <div class="section-tag reveal">Technical Specifications</div>
+  <h2 class="section-title reveal">Our Energy <span class="accent">Capabilities</span></h2>
+  <div class="divider reveal"></div>
+  <div class="specs-grid">
+    <div class="spec-card reveal delay-1">
+      <h3><i class="fas fa-battery-three-quarters"></i> Lithium Battery Range</h3>
+      <ul class="spec-list">
+        <li><i class="fas fa-check"></i> LiFePO4 (LFP) — safe, long-cycle industrial use</li>
+        <li><i class="fas fa-check"></i> NMC — high energy density for mobile applications</li>
+        <li><i class="fas fa-check"></i> 12V, 24V, 48V, 72V, 96V+ configurations</li>
+        <li><i class="fas fa-check"></i> Custom battery packs to specification</li>
+        <li><i class="fas fa-check"></i> BMS included on all battery systems</li>
+        <li><i class="fas fa-check"></i> Cycle life: 2000–6000+ cycles</li>
+      </ul>
+    </div>
+    <div class="spec-card reveal delay-2">
+      <h3><i class="fas fa-solar-panel"></i> Solar System Range</h3>
+      <ul class="spec-list">
+        <li><i class="fas fa-check"></i> Monocrystalline panels — high efficiency</li>
+        <li><i class="fas fa-check"></i> On-grid, off-grid and hybrid systems</li>
+        <li><i class="fas fa-check"></i> 1kW to 1MW+ system capacity</li>
+        <li><i class="fas fa-check"></i> Complete with inverters and charge controllers</li>
+        <li><i class="fas fa-check"></i> Remote monitoring &amp; data logging</li>
+        <li><i class="fas fa-check"></i> IEC, CE certified components</li>
+      </ul>
+    </div>
+    <div class="spec-card reveal delay-3">
+      <h3><i class="fas fa-industry"></i> Industrial Battery Systems</h3>
+      <ul class="spec-list">
+        <li><i class="fas fa-check"></i> Forklift / material handling batteries</li>
+        <li><i class="fas fa-check"></i> UPS &amp; standby power systems</li>
+        <li><i class="fas fa-check"></i> Telecom &amp; data center batteries</li>
+        <li><i class="fas fa-check"></i> VRLA, AGM, Gel lead-acid options</li>
+        <li><i class="fas fa-check"></i> Lithium upgrades for existing systems</li>
+        <li><i class="fas fa-check"></i> Maintenance &amp; replacement programs</li>
+      </ul>
+    </div>
+    <div class="spec-card reveal delay-4">
+      <h3><i class="fas fa-server"></i> Energy Storage Systems</h3>
+      <ul class="spec-list">
+        <li><i class="fas fa-check"></i> Container-based ESS for large scale</li>
+        <li><i class="fas fa-check"></i> Peak shaving &amp; demand management</li>
+        <li><i class="fas fa-check"></i> Grid frequency regulation</li>
+        <li><i class="fas fa-check"></i> EMS (Energy Management Software)</li>
+        <li><i class="fas fa-check"></i> 10-year design life, expandable</li>
+        <li><i class="fas fa-check"></i> IEC 62619, UN38.3 certified</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="cta-banner reveal">
+  <h2>Power Your Operations Smarter</h2>
+  <p>Talk to our energy experts about the right solution for your industrial or commercial energy needs.</p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn btn-yellow"><i class="fas fa-bolt"></i> Request Consultation</a>
+    <a href="https://wa.me/923341331972" target="_blank" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp PK</a>
+    <a href="https://wa.me/971545271033" target="_blank" class="btn btn-wa-uae"><i class="fab fa-whatsapp"></i> WhatsApp UAE</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING COMPANY</span></a>
+      <p>Trusted international partner for heavy equipment spare parts, energy solutions, and industrial supplies. Serving 50+ countries.</p>
+      <div class="footer-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="mailto:criterionnsonS@gmail.com"><i class="fas fa-envelope"></i></a></div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="spare-parts.html">Spare Parts</a></li><li><a href="energy.html">Energy Solutions</a></li><li><a href="trading.html">General Trading</a></li><li><a href="why-us.html">Why Choose Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Energy Products</h4><ul><li><a href="#">Lithium-Ion Batteries</a></li><li><a href="#">Solar Systems</a></li><li><a href="#">Industrial Batteries</a></li><li><a href="#">Energy Storage</a></li><li><a href="#">Smart BMS</a></li><li><a href="#">UPS Systems</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:criterionnsonS@gmail.com">criterionnsonS@gmail.com</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/923341331972" target="_blank">PK: +92 334 1331972</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/971545271033" target="_blank">UAE: +971 54 5271033</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Criterion General Trading Company. All rights reserved.</span><span>Designed for global industry.</span></div>
+</footer>
+
+<div class="float-btns">
+  <button class="back-to-top" id="backTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+  <a href="https://wa.me/971545271033" target="_blank" rel="noopener" class="float-wa uae"><span class="float-wa-label">UAE: +971 54 5271033</span><i class="fab fa-whatsapp"></i></a>
+  <a href="https://wa.me/923341331972" target="_blank" rel="noopener" class="float-wa pk"><span class="float-wa-label">PK: +92 334 1331972</span><i class="fab fa-whatsapp"></i></a>
+</div>
+<script src="/shared.js"></script>
+</body>
+</html>

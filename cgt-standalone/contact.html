@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Contact Us | Criterion General Trading Company</title>
+  <meta name="description" content="Send an inquiry to Criterion General Trading — heavy equipment spare parts, energy solutions, and industrial supply."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/shared.css">
+  <style>
+    .contact-page { background: var(--gray-light); padding: 72px 5%; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: start; }
+
+    .contact-sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .contact-info-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); }
+    .contact-info-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--black); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+    .contact-info-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .contact-info-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(0,87,168,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: var(--blue); flex-shrink: 0; }
+    .contact-info-text label { display: block; font-size: 0.7rem; font-weight: 700; color: rgba(0,0,0,0.4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+    .contact-info-text a, .contact-info-text span { color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 500; display: block; }
+    .contact-info-text a:hover { color: var(--blue); }
+
+    .wa-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .wa-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 14px; text-align: center; box-shadow: var(--shadow); }
+    .wa-card p { color: var(--text-light); font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .wa-card a { display: flex; align-items: center; justify-content: center; gap: 7px; background: #25d366; color: var(--white); text-decoration: none; padding: 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; transition: background 0.2s, transform 0.2s; }
+    .wa-card a:hover { background: #1ebe5a; transform: scale(1.02); }
+    .wa-card.uae a { background: #128c7e; }
+    .wa-card.uae a:hover { background: #0e7469; }
+
+    .inquiry-form { background: var(--white); border-radius: var(--radius-lg); padding: 40px 36px; box-shadow: var(--shadow-lg); }
+    .form-title { font-size: 1.2rem; font-weight: 700; color: var(--black); margin-bottom: 4px; }
+    .form-sub { font-size: 0.82rem; color: var(--text-light); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 0.85rem; color: var(--text); background: var(--white); transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,87,168,0.1); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-error { color: #e53e3e; font-size: 0.72rem; margin-top: 4px; display: none; }
+    .form-error.show { display: block; }
+    .btn-submit { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: var(--white); border: none; border-radius: 8px; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.25s; margin-top: 8px; }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,87,168,0.4); }
+    .form-success { display: none; text-align: center; padding: 48px 20px; }
+    .form-success.show { display: block; }
+    .form-success i { font-size: 3.5rem; color: #38a169; margin-bottom: 16px; }
+    .form-success h3 { font-size: 1.2rem; font-weight: 700; color: var(--black); margin-bottom: 10px; }
+    .form-success p { font-size: 0.85rem; color: var(--text-light); }
+
+    @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } .inquiry-form { padding: 24px 18px; } .wa-cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">CRITERION<span>GENERAL TRADING</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<nav id="navbar" class="solid">
+  <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING CO.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="spare-parts.html">Spare Parts</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="trading.html">Trading</a></li>
+    <li><a href="why-us.html">Why Us</a></li>
+    <li><a href="contact.html" class="nav-cta active">Get Quote</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About Us</a>
+  <a href="spare-parts.html" onclick="closeMenu()">Spare Parts</a>
+  <a href="energy.html" onclick="closeMenu()">Energy Solutions</a>
+  <a href="trading.html" onclick="closeMenu()">General Trading</a>
+  <a href="why-us.html" onclick="closeMenu()">Why Choose Us</a>
+  <a href="contact.html" class="active" onclick="closeMenu()">Get a Quote</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Contact Us</span></div>
+    <div class="page-hero-tag">Get In Touch</div>
+    <h1 class="page-hero-title">Send Us Your <span class="accent">Inquiry</span></h1>
+    <p class="page-hero-sub">Our team responds within one business day. For urgent requirements, WhatsApp us directly — we're online daily.</p>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="contact-page">
+  <div class="contact-layout">
+    <!-- SIDEBAR -->
+    <div class="contact-sidebar reveal-left">
+      <div class="contact-info-card">
+        <h3><i class="fas fa-address-book" style="color:var(--blue);margin-right:8px;"></i> Contact Information</h3>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-info-text"><label>Email</label><a href="mailto:criterionnsonS@gmail.com">criterionnsonS@gmail.com</a></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-info-text"><label>WhatsApp Pakistan</label><a href="https://wa.me/923341331972" target="_blank">+92 334 1331972</a></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-info-text"><label>WhatsApp UAE</label><a href="https://wa.me/971545271033" target="_blank">+971 54 5271033</a></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-info-text"><label>Locations</label><span>Pakistan &amp; UAE Operations</span></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+          <div class="contact-info-text"><label>Response Time</label><span>Within 24 business hours</span></div>
+        </div>
+      </div>
+      <div class="contact-info-card">
+        <h3><i class="fab fa-whatsapp" style="color:#25d366;margin-right:8px;"></i> Quick WhatsApp</h3>
+        <div class="wa-cards">
+          <div class="wa-card"><p>Pakistan</p><a href="https://wa.me/923341331972" target="_blank"><i class="fab fa-whatsapp"></i> +92 334 1331972</a></div>
+          <div class="wa-card uae"><p>UAE</p><a href="https://wa.me/971545271033" target="_blank"><i class="fab fa-whatsapp"></i> +971 54 5271033</a></div>
+        </div>
+      </div>
+      <div class="contact-info-card">
+        <h3><i class="fas fa-lightbulb" style="color:var(--yellow);margin-right:8px;"></i> Tips for Faster Quote</h3>
+        <ul style="list-style:none;font-size:0.82rem;color:var(--text-light);line-height:1.8;">
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);"><i class="fas fa-check" style="color:var(--blue);margin-right:8px;"></i> Include equipment model &amp; serial no.</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);"><i class="fas fa-check" style="color:var(--blue);margin-right:8px;"></i> Provide OEM part number if available</li>
+          <li style="padding:6px 0;border-bottom:1px solid var(--border);"><i class="fas fa-check" style="color:var(--blue);margin-right:8px;"></i> Specify required quantity</li>
+          <li style="padding:6px 0;"><i class="fas fa-check" style="color:var(--blue);margin-right:8px;"></i> Mention delivery country</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="inquiry-form reveal-right" id="formWrap">
+      <div id="formContent">
+        <div class="form-title">Send an Inquiry</div>
+        <div class="form-sub">Fill out the details below and we'll respond within one business day.</div>
+        <form id="inquiryForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label for="fname">Full Name *</label><input type="text" id="fname" name="fullName" placeholder="Your Name"><div class="form-error" id="fname-err">Please enter your full name.</div></div>
+            <div class="form-group"><label for="fcompany">Company Name</label><input type="text" id="fcompany" name="company" placeholder="Your Company"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="femail">Email Address *</label><input type="email" id="femail" name="email" placeholder="your@email.com"><div class="form-error" id="femail-err">Please enter a valid email.</div></div>
+            <div class="form-group"><label for="fphone">Phone Number</label><input type="tel" id="fphone" name="phone" placeholder="+92 300 0000000"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fcountry">Country *</label>
+              <select id="fcountry" name="country">
+                <option value="">Select Country</option>
+                <option>Pakistan</option><option>United Arab Emirates</option><option>Saudi Arabia</option>
+                <option>Qatar</option><option>Kuwait</option><option>Oman</option><option>Bahrain</option>
+                <option>Iraq</option><option>Iran</option><option>Afghanistan</option><option>India</option>
+                <option>Bangladesh</option><option>Sri Lanka</option><option>Indonesia</option><option>Malaysia</option>
+                <option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>Other</option>
+              </select>
+              <div class="form-error" id="fcountry-err">Please select your country.</div>
+            </div>
+            <div class="form-group">
+              <label for="fproduct">Product Category *</label>
+              <select id="fproduct" name="productInquiry">
+                <option value="">Select Category</option>
+                <option>Komatsu Parts</option><option>Caterpillar Parts</option><option>Hyundai Parts</option>
+                <option>Volvo Parts</option><option>Hitachi Parts</option><option>Doosan Parts</option>
+                <option>Engine Parts (Cummins/Deutz/Perkins)</option><option>Hydraulic Parts</option>
+                <option>Undercarriage Parts</option><option>Filters &amp; Bearings</option>
+                <option>Electrical Components</option><option>Lithium Battery / Energy</option>
+                <option>Solar Solutions</option><option>General Trading</option><option>Other</option>
+              </select>
+              <div class="form-error" id="fproduct-err">Please select a category.</div>
+            </div>
+          </div>
+          <div class="form-group"><label for="fmessage">Message / Part Details *</label><textarea id="fmessage" name="message" placeholder="Please describe the parts you need — include model numbers, quantities, equipment serial number, and delivery destination..."></textarea><div class="form-error" id="fmessage-err">Please enter your inquiry details (min. 10 characters).</div></div>
+          <button type="submit" class="btn-submit"><i class="fas fa-paper-plane" style="margin-right:8px;"></i> Submit Inquiry</button>
+        </form>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <i class="fas fa-check-circle"></i>
+        <h3>Inquiry Sent Successfully!</h3>
+        <p>Thank you for reaching out. Our team will review your inquiry and get back to you within one business day.</p>
+        <p style="margin-top:16px;"><a href="https://wa.me/923341331972" target="_blank" style="color:var(--blue);font-weight:600;text-decoration:none;"><i class="fab fa-whatsapp"></i> Or WhatsApp us for a faster response</a></p>
+        <button onclick="resetForm()" style="margin-top:24px;padding:10px 24px;background:var(--blue);color:var(--white);border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;">Send Another Inquiry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING COMPANY</span></a>
+      <p>Trusted international partner for heavy equipment spare parts, energy solutions, and industrial supplies. Serving 50+ countries.</p>
+      <div class="footer-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="mailto:criterionnsonS@gmail.com"><i class="fas fa-envelope"></i></a></div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="spare-parts.html">Spare Parts</a></li><li><a href="energy.html">Energy Solutions</a></li><li><a href="trading.html">General Trading</a></li><li><a href="why-us.html">Why Choose Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Products</h4><ul><li><a href="spare-parts.html">Engine Parts</a></li><li><a href="spare-parts.html">Hydraulic Parts</a></li><li><a href="spare-parts.html">Undercarriage</a></li><li><a href="energy.html">Lithium Batteries</a></li><li><a href="energy.html">Solar Solutions</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:criterionnsonS@gmail.com">criterionnsonS@gmail.com</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/923341331972" target="_blank">PK: +92 334 1331972</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/971545271033" target="_blank">UAE: +971 54 5271033</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Criterion General Trading Company. All rights reserved.</span><span>Designed for global industry.</span></div>
+</footer>
+
+<div class="float-btns">
+  <button class="back-to-top" id="backTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+  <a href="https://wa.me/971545271033" target="_blank" rel="noopener" class="float-wa uae"><span class="float-wa-label">UAE: +971 54 5271033</span><i class="fab fa-whatsapp"></i></a>
+  <a href="https://wa.me/923341331972" target="_blank" rel="noopener" class="float-wa pk"><span class="float-wa-label">PK: +92 334 1331972</span><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<script src="/shared.js"></script>
+<script>
+  document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true;
+    function chk(id, errId, fn) { var v = document.getElementById(id).value.trim(); var err = document.getElementById(errId); if (!fn(v)) { err.classList.add('show'); valid = false; } else err.classList.remove('show'); }
+    chk('fname', 'fname-err', function(v){ return v.length >= 2; });
+    chk('femail', 'femail-err', function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); });
+    chk('fcountry', 'fcountry-err', function(v){ return v !== ''; });
+    chk('fproduct', 'fproduct-err', function(v){ return v !== ''; });
+    chk('fmessage', 'fmessage-err', function(v){ return v.length >= 10; });
+    if (!valid) return;
+    var data = new FormData(this);
+    var msg =
+      '🔔 *New Inquiry – Criterion General Trading*\n\n' +
+      '👤 *Name:* ' + data.get('fullName') + '\n' +
+      '🏢 *Company:* ' + (data.get('company') || 'N/A') + '\n' +
+      '📧 *Email:* ' + data.get('email') + '\n' +
+      '📞 *Phone:* ' + (data.get('phone') || 'N/A') + '\n' +
+      '🌍 *Country:* ' + data.get('country') + '\n' +
+      '🔧 *Product:* ' + data.get('productInquiry') + '\n\n' +
+      '💬 *Message:*\n' + data.get('message');
+    window.open('https://wa.me/971545271033?text=' + encodeURIComponent(msg), '_blank');
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  });
+  function resetForm() {
+    document.getElementById('inquiryForm').reset();
+    document.getElementById('formContent').style.display = 'block';
+    document.getElementById('formSuccess').classList.remove('show');
+  }
+</script>
+</body>
+</html>

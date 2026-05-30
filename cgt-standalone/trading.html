@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>General Trading | Criterion General Trading Company</title>
+  <meta name="description" content="Criterion General Trading — industrial supplies, safety equipment, electrical products, hardware, and commercial merchandise worldwide."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/shared.css">
+  <style>
+    .trading-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .trading-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); padding: 28px 24px; display: flex; align-items: flex-start; gap: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); transition: transform 0.25s, box-shadow 0.25s; }
+    .trading-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .trading-icon { width: 52px; height: 52px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--blue-light)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--white); flex-shrink: 0; }
+    .trading-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+    .trading-card p { font-size: 0.8rem; color: var(--text-light); line-height: 1.6; }
+
+    .process-section { background: var(--blue); padding: 72px 5%; }
+    .process-section .section-tag { color: var(--yellow); }
+    .process-section .section-title { color: var(--white); }
+    .process-section .section-title .accent { color: var(--yellow); }
+    .process-section .divider { background: linear-gradient(90deg, var(--yellow), rgba(255,255,255,0.2)); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; }
+    .process-step { text-align: center; position: relative; }
+    .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--yellow); color: var(--black); font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .process-step h4 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .process-step p { font-size: 0.78rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+    .industries-section { background: var(--gray-light); padding: 72px 5%; }
+    .industries-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .industry-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 16px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: transform 0.2s, box-shadow 0.2s; }
+    .industry-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .industry-card i { font-size: 1.8rem; color: var(--blue); margin-bottom: 12px; }
+    .industry-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--black); }
+
+    .cta-banner { background: linear-gradient(135deg, var(--blue-dark), var(--dark2)); padding: 56px 5%; text-align: center; }
+    .cta-banner h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--white); margin-bottom: 12px; }
+    .cta-banner p { color: rgba(255,255,255,0.6); font-size: 0.92rem; margin-bottom: 28px; }
+    .cta-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+
+    @media (max-width: 1024px) { .industries-grid { grid-template-columns: repeat(3, 1fr); } .process-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .trading-grid { grid-template-columns: 1fr 1fr; } .industries-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .trading-grid { grid-template-columns: 1fr; } .process-steps { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">CRITERION<span>GENERAL TRADING</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<nav id="navbar" class="solid">
+  <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING CO.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="spare-parts.html">Spare Parts</a></li>
+    <li><a href="energy.html">Energy</a></li>
+    <li><a href="trading.html" class="active">Trading</a></li>
+    <li><a href="why-us.html">Why Us</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Quote</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About Us</a>
+  <a href="spare-parts.html" onclick="closeMenu()">Spare Parts</a>
+  <a href="energy.html" onclick="closeMenu()">Energy Solutions</a>
+  <a href="trading.html" class="active" onclick="closeMenu()">General Trading</a>
+  <a href="why-us.html" onclick="closeMenu()">Why Choose Us</a>
+  <a href="contact.html" onclick="closeMenu()">Get a Quote</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>General Trading</span></div>
+    <div class="page-hero-tag">Commercial Supply</div>
+    <h1 class="page-hero-title">General <span class="accent">Trading</span> Division</h1>
+    <p class="page-hero-sub">Comprehensive commercial and industrial supply for businesses worldwide — from safety equipment to electrical products and hardware.</p>
+  </div>
+</div>
+
+<!-- TRADING PRODUCTS -->
+<div class="section-inner" style="background:var(--white);">
+  <div class="section-tag reveal">What We Supply</div>
+  <h2 class="section-title reveal">Comprehensive <span class="accent">Commercial Supply</span></h2>
+  <div class="divider reveal"></div>
+  <p class="section-desc reveal">Beyond heavy equipment, we supply a broad spectrum of industrial, commercial, and safety products to businesses across multiple sectors worldwide.</p>
+  <div class="trading-grid">
+    <div class="trading-card reveal delay-1"><div class="trading-icon"><i class="fas fa-tools"></i></div><div><h3>Industrial Supplies</h3><p>Fasteners, seals, gaskets, lubricants, chemicals, and all essential maintenance consumables for industrial operations.</p></div></div>
+    <div class="trading-card reveal delay-2"><div class="trading-icon"><i class="fas fa-cogs"></i></div><div><h3>Machinery Items</h3><p>Small to medium machinery components, power tools, pneumatic tools, and workshop equipment for all industries.</p></div></div>
+    <div class="trading-card reveal delay-3"><div class="trading-icon"><i class="fas fa-plug"></i></div><div><h3>Electrical Products</h3><p>Cables, switchgear, control panels, transformers, industrial lighting, and electrical installation materials.</p></div></div>
+    <div class="trading-card reveal delay-1"><div class="trading-icon"><i class="fas fa-hard-hat"></i></div><div><h3>Safety Equipment</h3><p>PPE, fire safety systems, fall protection, respiratory equipment, and full site safety solutions to international standards.</p></div></div>
+    <div class="trading-card reveal delay-2"><div class="trading-icon"><i class="fas fa-wrench"></i></div><div><h3>Hardware Items</h3><p>Bolts, nuts, structural steel, pipes, fittings, valves, and all types of hardware for construction and industry.</p></div></div>
+    <div class="trading-card reveal delay-3"><div class="trading-icon"><i class="fas fa-box-open"></i></div><div><h3>Mixed Commercial Products</h3><p>Consumer goods, office supplies, electronics, and general merchandise for retail and commercial clients.</p></div></div>
+    <div class="trading-card reveal delay-1"><div class="trading-icon"><i class="fas fa-tint"></i></div><div><h3>Lubricants &amp; Chemicals</h3><p>Industrial lubricants, hydraulic fluids, coolants, cleaning agents, and specialty chemicals for all equipment types.</p></div></div>
+    <div class="trading-card reveal delay-2"><div class="trading-icon"><i class="fas fa-wind"></i></div><div><h3>HVAC Equipment</h3><p>Air conditioning units, ventilation systems, industrial fans, and climate control solutions for commercial facilities.</p></div></div>
+    <div class="trading-card reveal delay-3"><div class="trading-icon"><i class="fas fa-paint-roller"></i></div><div><h3>Construction Materials</h3><p>Building materials, paints, coatings, adhesives, and construction supplies for industrial and commercial projects.</p></div></div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="process-section">
+  <div class="section-tag reveal">How It Works</div>
+  <h2 class="section-title reveal">Our Simple <span style="color:var(--yellow)">Trading Process</span></h2>
+  <div class="divider reveal"></div>
+  <div class="process-steps">
+    <div class="process-step reveal delay-1"><div class="step-num">1</div><h4>Send Inquiry</h4><p>Contact us with your product requirements, quantities, and delivery destination.</p></div>
+    <div class="process-step reveal delay-2"><div class="step-num">2</div><h4>Get Quote</h4><p>We source from our global network and provide a competitive quotation within 24–48 hours.</p></div>
+    <div class="process-step reveal delay-3"><div class="step-num">3</div><h4>Confirm Order</h4><p>Approve the quote, confirm payment terms, and we initiate procurement immediately.</p></div>
+    <div class="process-step reveal delay-4"><div class="step-num">4</div><h4>Fast Delivery</h4><p>We handle logistics, customs documentation, and deliver to your door worldwide.</p></div>
+  </div>
+</div>
+
+<!-- INDUSTRIES -->
+<div class="industries-section">
+  <div class="section-tag reveal">Industries Served</div>
+  <h2 class="section-title reveal">Serving Every <span class="accent">Major Industry</span></h2>
+  <div class="divider reveal"></div>
+  <div class="industries-grid">
+    <div class="industry-card reveal delay-1"><i class="fas fa-hard-hat"></i><h4>Construction</h4></div>
+    <div class="industry-card reveal delay-2"><i class="fas fa-mountain"></i><h4>Mining</h4></div>
+    <div class="industry-card reveal delay-3"><i class="fas fa-oil-can"></i><h4>Oil &amp; Gas</h4></div>
+    <div class="industry-card reveal delay-4"><i class="fas fa-ship"></i><h4>Marine</h4></div>
+    <div class="industry-card reveal delay-1"><i class="fas fa-tractor"></i><h4>Agriculture</h4></div>
+    <div class="industry-card reveal delay-2"><i class="fas fa-truck"></i><h4>Transportation</h4></div>
+    <div class="industry-card reveal delay-3"><i class="fas fa-industry"></i><h4>Manufacturing</h4></div>
+    <div class="industry-card reveal delay-4"><i class="fas fa-bolt"></i><h4>Power &amp; Energy</h4></div>
+  </div>
+</div>
+
+<div class="cta-banner reveal">
+  <h2>Looking for a Reliable Supply Partner?</h2>
+  <p>Tell us what you need and we'll source it at the best price with the fastest delivery.</p>
+  <div class="cta-btns">
+    <a href="contact.html" class="btn btn-yellow"><i class="fas fa-paper-plane"></i> Send Inquiry</a>
+    <a href="https://wa.me/923341331972" target="_blank" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp PK</a>
+    <a href="https://wa.me/971545271033" target="_blank" class="btn btn-wa-uae"><i class="fab fa-whatsapp"></i> WhatsApp UAE</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">CRITERION<span>GENERAL TRADING COMPANY</span></a>
+      <p>Trusted international partner for heavy equipment spare parts, energy solutions, and industrial supplies. Serving 50+ countries.</p>
+      <div class="footer-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="mailto:criterionnsonS@gmail.com"><i class="fas fa-envelope"></i></a></div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="spare-parts.html">Spare Parts</a></li><li><a href="energy.html">Energy Solutions</a></li><li><a href="trading.html">General Trading</a></li><li><a href="why-us.html">Why Choose Us</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+    <div class="footer-col"><h4>Trading Categories</h4><ul><li><a href="#">Industrial Supplies</a></li><li><a href="#">Safety Equipment</a></li><li><a href="#">Electrical Products</a></li><li><a href="#">Hardware Items</a></li><li><a href="#">Lubricants</a></li><li><a href="#">HVAC Equipment</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><a href="mailto:criterionnsonS@gmail.com">criterionnsonS@gmail.com</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/923341331972" target="_blank">PK: +92 334 1331972</a></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/971545271033" target="_blank">UAE: +971 54 5271033</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Criterion General Trading Company. All rights reserved.</span><span>Designed for global industry.</span></div>
+</footer>
+
+<div class="float-btns">
+  <button class="back-to-top" id="backTop" onclick="scrollToTop()"><i class="fas fa-chevron-up"></i></button>
+  <a href="https://wa.me/971545271033" target="_blank" rel="noopener" class="float-wa uae"><span class="float-wa-label">UAE: +971 54 5271033</span><i class="fab fa-whatsapp"></i></a>
+  <a href="https://wa.me/923341331972" target="_blank" rel="noopener" class="float-wa pk"><span class="float-wa-label">PK: +92 334 1331972</span><i class="fab fa-whatsapp"></i></a>
+</div>
+<script src="/shared.js"></script>
+</body>
+</html>
